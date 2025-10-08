@@ -36,6 +36,19 @@
     }
     nav a:hover { color:#81c0ff; }
 
+    #lang-toggle {
+      margin-left:20px;
+      padding:5px 10px;
+      cursor:pointer;
+      border:none;
+      border-radius:5px;
+      background-color:#4da3ff;
+      color:#0a192f;
+      font-weight:500;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    #lang-toggle:hover { background-color:#81c0ff; }
+
     /* HEADER */
     header {
       position:relative;
@@ -54,7 +67,7 @@
       width:100%; height:100%;
       background:url('https://www.bosch-presse.de/pressportal/de/media/dam_images/pi10634/cam10_6k.jpg') center/cover no-repeat;
       z-index:0;
-      filter: grayscale(100%) brightness(0.8); /* Schwarz-weiß + etwas dunkler für Overlay */
+      filter: grayscale(100%) brightness(0.8);
       transition: filter 0.4s ease-out;
     }
     header::after {
@@ -157,70 +170,129 @@
 <body>
 
 <nav>
-  <a href="#about">Über mich</a>
-  <a href="#projects">Projekte</a>
-  <a href="#contact">Kontakt</a>
+  <a href="#about" data-key="nav-about">Über mich</a>
+  <a href="#projects" data-key="nav-projects">Projekte</a>
+  <a href="#contact" data-key="nav-contact">Kontakt</a>
+  <button id="lang-toggle">EN</button>
 </nav>
 
 <header>
   <div class="header-content">
-    <h1>Jonas John</h1>
-    <p>Angehender Wirtschaftsingenieur aus dem Allgäu</p>
+    <h1 data-key="header-name">Jonas John</h1>
+    <p data-key="header-sub">Angehender Wirtschaftsingenieur aus dem Allgäu</p>
   </div>
 </header>
 
 <section id="about" class="about">
-  <h2>Über mich</h2>
-  <p>Ich bin Jonas John, Student des Wirtschaftsingenieurwesens mit Fokus auf Digitalisierung, Produktion und technische Betriebsführung. Mein Ziel ist es, Unternehmen bei der Umsetzung moderner, effizienter Prozesse zu unterstützen – durch eine Kombination aus technischem Verständnis und betriebswirtschaftlichem Denken.</p>
-  <p>In Projekten arbeite ich analytisch, strukturiert und mit einem hohen Maß an Eigenverantwortung. Meine Leidenschaft gilt innovativen Technologien und dem kontinuierlichen Verbessern von Prozessen.</p>
+  <h2 data-key="about-title">Über mich</h2>
+  <p data-key="about-p1">Ich bin Jonas John, Student des Wirtschaftsingenieurwesens mit Fokus auf Digitalisierung, Produktion und technische Betriebsführung. Mein Ziel ist es, Unternehmen bei der Umsetzung moderner, effizienter Prozesse zu unterstützen – durch eine Kombination aus technischem Verständnis und betriebswirtschaftlichem Denken.</p>
+  <p data-key="about-p2">In Projekten arbeite ich analytisch, strukturiert und mit einem hohen Maß an Eigenverantwortung. Meine Leidenschaft gilt innovativen Technologien und dem kontinuierlichen Verbessern von Prozessen.</p>
   <div class="skills">
-    <div class="skill">Digitalisierung</div>
-    <div class="skill">Prozessanalyse</div>
-    <div class="skill">Power BI & Excel</div>
-    <div class="skill">Lean Management</div>
-    <div class="skill">CAD-Grundlagen</div>
-    <div class="skill">Projektarbeit</div>
+    <div class="skill" data-key="skill-1">Digitalisierung</div>
+    <div class="skill" data-key="skill-2">Prozessanalyse</div>
+    <div class="skill" data-key="skill-3">Power BI & Excel</div>
+    <div class="skill" data-key="skill-4">Lean Management</div>
+    <div class="skill" data-key="skill-5">CAD-Grundlagen</div>
+    <div class="skill" data-key="skill-6">Projektarbeit</div>
   </div>
 </section>
 
 <section id="projects">
-  <h2>Praxisprojekte</h2>
+  <h2 data-key="projects-title">Praxisprojekte</h2>
   <div class="projects">
     <div class="project">
-      <h3>Produktionsanalyse in der Automobilzulieferung</h3>
-      <p>Im Rahmen eines Praxisprojekts analysierte ich die Auslastung von Fertigungszellen bei einem regionalen Automobilzulieferer. Durch Zeitstudien und OEE-Kennzahlen konnten konkrete Optimierungspotenziale identifiziert und ein Maßnahmenplan erstellt werden.</p>
+      <h3 data-key="project-1-title">Produktionsanalyse in der Automobilzulieferung</h3>
+      <p data-key="project-1-desc">Im Rahmen eines Praxisprojekts analysierte ich die Auslastung von Fertigungszellen bei einem regionalen Automobilzulieferer. Durch Zeitstudien und OEE-Kennzahlen konnten konkrete Optimierungspotenziale identifiziert und ein Maßnahmenplan erstellt werden.</p>
     </div>
     <div class="project">
-      <h3>Einführung eines digitalen Schichtplansystems</h3>
-      <p>Zusammen mit einem Entwicklerteam evaluierte ich Tools zur Digitalisierung von Schichtplänen in einem mittelständischen Industriebetrieb. Die Auswahl eines cloudbasierten Tools führte zur deutlichen Reduktion von Planungsaufwand und Kommunikationsfehlern.</p>
+      <h3 data-key="project-2-title">Einführung eines digitalen Schichtplansystems</h3>
+      <p data-key="project-2-desc">Zusammen mit einem Entwicklerteam evaluierte ich Tools zur Digitalisierung von Schichtplänen in einem mittelständischen Industriebetrieb. Die Auswahl eines cloudbasierten Tools führte zur deutlichen Reduktion von Planungsaufwand und Kommunikationsfehlern.</p>
     </div>
     <div class="project">
-      <h3>Simulation eines innerbetrieblichen Materialflusses</h3>
-      <p>In einem Uni-Projekt modellierte ich mit Plant Simulation einen Lager- und Transportprozess. Verschiedene Layout-Szenarien wurden simuliert und hinsichtlich Effizienz, Durchsatz und Ressourcenverbrauch verglichen.</p>
+      <h3 data-key="project-3-title">Simulation eines innerbetrieblichen Materialflusses</h3>
+      <p data-key="project-3-desc">In einem Uni-Projekt modellierte ich mit Plant Simulation einen Lager- und Transportprozess. Verschiedene Layout-Szenarien wurden simuliert und hinsichtlich Effizienz, Durchsatz und Ressourcenverbrauch verglichen.</p>
     </div>
     <div class="project">
-      <h3>CO₂-Bilanzierung eines Produktionsstandorts</h3>
-      <p>Analyse der Energieflüsse und Emissionen eines Metallverarbeitungsbetriebs. Auf Basis der Ergebnisse entwickelte ich Vorschläge zur energetischen Optimierung, u.a. durch Nutzung von Abwärme und Umstellung auf LED-Technik.</p>
+      <h3 data-key="project-4-title">CO₂-Bilanzierung eines Produktionsstandorts</h3>
+      <p data-key="project-4-desc">Analyse der Energieflüsse und Emissionen eines Metallverarbeitungsbetriebs. Auf Basis der Ergebnisse entwickelte ich Vorschläge zur energetischen Optimierung, u.a. durch Nutzung von Abwärme und Umstellung auf LED-Technik.</p>
     </div>
   </div>
 </section>
 
 <section id="contact">
-  <h2>Kontakt</h2>
+  <h2 data-key="contact-title">Kontakt</h2>
   <form class="contact-form">
-    <input type="text" placeholder="Dein Name" required>
-    <input type="email" placeholder="Deine E-Mail" required>
-    <textarea rows="5" placeholder="Deine Nachricht" required></textarea>
-    <button type="submit">Absenden</button>
+    <input type="text" placeholder="Dein Name" data-key-placeholder="contact-name" required>
+    <input type="email" placeholder="Deine E-Mail" data-key-placeholder="contact-email" required>
+    <textarea rows="5" placeholder="Deine Nachricht" data-key-placeholder="contact-message" required></textarea>
+    <button type="submit" data-key="contact-button">Absenden</button>
   </form>
 </section>
 
 <footer>
-  <p>© 2025 Jonas John – Wirtschaftsingenieur (Portfolio)</p>
-  <p>Diese Seite dient ausschließlich der persönlichen Präsentation. Keine kommerzielle Nutzung.</p>
+  <p data-key="footer-1">© 2025 Jonas John – Wirtschaftsingenieur (Portfolio)</p>
+  <p data-key="footer-2">Diese Seite dient ausschließlich der persönlichen Präsentation. Keine kommerzielle Nutzung.</p>
 </footer>
 
 <script>
+  // Texte in Deutsch/Englisch
+  const translations = {
+    en: {
+      "nav-about":"About",
+      "nav-projects":"Projects",
+      "nav-contact":"Contact",
+      "header-name":"Jonas John",
+      "header-sub":"Aspiring Industrial Engineer from Allgäu",
+      "about-title":"About Me",
+      "about-p1":"I am Jonas John, a student of Industrial Engineering focusing on digitization, production, and technical management. My goal is to help companies implement modern, efficient processes by combining technical understanding with business acumen.",
+      "about-p2":"In projects I work analytically, structured, and with a high degree of responsibility. I am passionate about innovative technologies and continuous process improvement.",
+      "skill-1":"Digitization",
+      "skill-2":"Process Analysis",
+      "skill-3":"Power BI & Excel",
+      "skill-4":"Lean Management",
+      "skill-5":"Basic CAD",
+      "skill-6":"Project Work",
+      "projects-title":"Practical Projects",
+      "project-1-title":"Production Analysis in Automotive Supply",
+      "project-1-desc":"In a practical project, I analyzed the utilization of production cells at a regional automotive supplier. Time studies and OEE metrics identified optimization potentials and a concrete action plan was created.",
+      "project-2-title":"Implementation of a Digital Shift Planning System",
+      "project-2-desc":"Together with a development team, I evaluated tools for digitizing shift schedules in a medium-sized industrial company. The selection of a cloud-based tool significantly reduced planning effort and communication errors.",
+      "project-3-title":"Simulation of In-House Material Flow",
+      "project-3-desc":"In a university project, I modeled a storage and transport process using Plant Simulation. Various layout scenarios were simulated and compared for efficiency, throughput, and resource usage.",
+      "project-4-title":"CO₂ Assessment of a Production Site",
+      "project-4-desc":"Analysis of energy flows and emissions at a metal processing company. Based on the results, I developed suggestions for energy optimization, including using waste heat and switching to LED technology.",
+      "contact-title":"Contact",
+      "contact-name":"Your Name",
+      "contact-email":"Your Email",
+      "contact-message":"Your Message",
+      "contact-button":"Send",
+      "footer-1":"© 2025 Jonas John – Industrial Engineer (Portfolio)",
+      "footer-2":"This site is for personal presentation only. No commercial use."
+    },
+    de: {} // Deutsch bleibt original
+  };
+
+  const toggleButton = document.getElementById('lang-toggle');
+  let currentLang = 'de';
+
+  toggleButton.addEventListener('click', () => {
+    currentLang = currentLang === 'de' ? 'en' : 'de';
+    toggleButton.textContent = currentLang === 'de' ? 'EN' : 'DE';
+
+    // Alle Elemente mit data-key übersetzen
+    document.querySelectorAll('[data-key]').forEach(el => {
+      const key = el.getAttribute('data-key');
+      if(translations[currentLang][key]) el.textContent = translations[currentLang][key];
+    });
+
+    // Alle Placeholder übersetzen
+    document.querySelectorAll('[data-key-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-key-placeholder');
+      if(translations[currentLang][key]) el.placeholder = translations[currentLang][key];
+    });
+  });
+
+  // Header-Opacity beim Scrollen
   window.addEventListener('scroll', () => {
     const header = document.querySelector('header');
     const scrollY = window.scrollY;
